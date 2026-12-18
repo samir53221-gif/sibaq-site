@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>سباق × تمارة — المساعد اللي بيفكر معاك</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <!-- Top Transparent Demo/Shop Banner -->
+  <div class="demo-bar" id="demoBar">
+    <span id="demoBarText">مثال توضيحي: محل «نور» للملابس في شبرا (تقدر تدخل أرقام محلك الحقيقية دلوقتي)</span>
+    <button type="button" id="openShopModalTop">أدخل بيانات محلك</button>
+  </div>
+
+  <div class="app-shell">
+    <!-- Desktop RTL Sidebar (SIBAQ shell) -->
+    <aside class="desktop-sidebar" aria-label="التنقل الرئيسي">
+      <div class="brand-group">
+        <svg width="30" height="30" viewBox="0 0 28 28" aria-hidden="true">
+          <rect x="4" y="6" width="20" height="3.5" rx="1.75" fill="#0B6B53"/>
+          <rect x="9" y="12.25" width="15" height="3.5" rx="1.75" fill="#E3A72F"/>
+          <rect x="14" y="18.5" width="10" height="3.5" rx="1.75" fill="#0B6B53"/>
+        </svg>
+        <span class="brand-name">سباق</span>
+        <span class="brand-sub">تمارة</span>
+      </div>
+
+      <nav class="sidebar-nav" id="desktopNav">
+        <button class="side-btn active" data-view="home">الرئيسية</button>
+        <button class="side-btn" data-view="assistants">المساعدين (6)</button>
+        <button class="side-btn" data-view="frameworks">أطر التفكير (6)</button>
+        <button class="side-btn" data-view="simulation">محاكاة القرار</button>
+        <button class="side-btn" data-view="whatsapp">نسخة واتساب</button>
+        <button class="side-btn" data-view="pricing">الباقات والخدمات</button>
+      </nav>
+
+      <div style="margin-top:auto; background:var(--bg); border:1px solid var(--border); border-radius:14px; padding:12px;">
+        <div style="font-size:12px; color:var(--ink-muted); margin-bottom:4px;">محلك الحالي</div>
+        <strong id="sidebarShopName" style="display:block; font-size:14px; margin-bottom:8px;">محل نور</strong>
+        <button type="button" class="btn-secondary" style="width:100%" id="openShopModalSide">تعديل بيانات المحل</button>
+      </div>
+    </aside>
+
+    <!-- Main Content Column -->
+    <main class="main-column">
+      <!-- Mobile Header -->
+      <header class="top-header">
+        <div class="brand-group">
+          <svg width="26" height="26" viewBox="0 0 28 28" aria-hidden="true">
+            <rect x="4" y="6" width="20" height="3.5" rx="1.75" fill="#0B6B53"/>
+            <rect x="9" y="12.25" width="15" height="3.5" rx="1.75" fill="#E3A72F"/>
+            <rect x="14" y="18.5" width="10" height="3.5" rx="1.75" fill="#0B6B53"/>
+          </svg>
+          <span class="brand-name">سباق</span>
+          <span class="brand-sub">تمارة</span>
+        </div>
+        <button type="button" class="shop-chip" id="openShopModalMobile">
+          <span class="dot"></span>
+          <span id="headerShopName">محل نور</span>
+        </button>
+      </header>
+
+      <!-- VIEW 1: HOME -->
+      <section class="view active" id="view-home">
+        <h1 class="page-title">فكّر معايا قبل ما تقرر</h1>
+        <p class="page-subtitle">اسأل تمارة عن سعر أو عرض أو خطة، وهي تختار المساعد المناسب وتحسبهالك بأرقام محلك وتقولك واثقة قد إيه.</p>
+
+        <!-- SIBAQ Gradient Composer -->
+        <div class="composer-wrap">
+          <div class="composer-inner">
+            <div class="pill-row" id="composerPills"></div>
+            <form class="composer-row" id="askForm">
+              <input id="askInput" class="composer-input" type="text" placeholder="إيه القرار اللي في دماغك؟ (مثال: لو رفعت السعر لـ 280...)" autocomplete="off">
+              <button type="submit" class="btn-primary">اسأل تمارة</button>
+            </form>
+          </div>
+        </div>
+
+        <div class="starter-chips" id="starterChips">
+          <button type="button" class="starter-chip" data-q="لو عملت خصم 20% لمدة أسبوع، هكسب ولا هخسر؟">خصم 20% هكسب ولا هخسر؟</button>
+          <button type="button" class="starter-chip" data-q="الجاكيت الجديد تكلفته 420 جنيه، أسعّره بكام؟">أسعّر منتج جديد بكام؟</button>
+          <button type="button" class="starter-chip" data-q="إيه المنتجات اللي شايلة المحل؟">إيه اللي شايل المحل؟</button>
+          <button type="button" class="starter-chip" data-q="الزبون قالي السعر غالي على واتساب أرد إزاي؟">رد واتساب على «غالي»</button>
+        </div>
+
+        <!-- Live Answer Container -->
+        <div id="homeAnswerMount"></div>
+
+        <!-- Quick Start Paths -->
+        <div class="section-head">
+          <h2>تحب نبدأ منين؟</h2>
+          <button type="button" class="link-btn" data-go="pricing">اشترِ خدمة واحدة بس ←</button>
+        </div>
+        <div class="quick-list">
+          <button type="button" class="quick-card" data-go="simulation">
+            <span class="icon-box" style="background:#DDF0E7; color:#0B6B53;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg></span>
+            <span>
+              <strong>جرّب القرار قبل ما تاخده</strong>
+              <span>رفع سعر، عرض أو خصم، نقطة التعادل — بأرقام محلك</span>
+            </span>
+          </button>
+          <button type="button" class="quick-card" data-go="frameworks">
+            <span class="icon-box" style="background:#DCEEF4; color:#1B6B85;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></span>
+            <span>
+              <strong>افتح إطار تفكير (6 أطر جاهزة)</strong>
+              <span>تمارة تسألك كام سؤال وتكتبلك كارت مرتب بمصادر واضحة</span>
+            </span>
+          </button>
+          <button type="button" class="quick-card" data-go="assistants">
+            <span class="icon-box" style="background:#FBF1D9; color:#A36B0D;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg></span>
+            <span>
+              <strong>اعرف مساعدين تمارة (6 متخصصين)</strong>
+              <span>جرّب أي مساعد أو اشترِ خدمة واحدة بس بدون الباقة الكاملة</span>
+            </span>
+          </button>
+          <button type="button" class="quick-card" data-go="whatsapp">
+            <span class="icon-box" style="background:#DCF3E6; color:#227A4B;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg></span>
+            <span>
+              <strong>شوف النتيجة على واتساب (لصاحب المحل بس)</strong>
+              <span>ملخص سريع بالأرقام والثقة، ومخفي تماماً عن الزباين</span>
+            </span>
+          </button>
+        </div>
+
+        <!-- Saved History -->
+        <div class="section-head">
+          <h2>آخر حاجات اتحفظت</h2>
+          <span style="font-size:12px; color:var(--ink-muted);" id="savedCountLabel"></span>
+        </div>
+        <div id="savedHistoryMount"></div>
+      </section>
+
+      <!-- VIEW 2: ASSISTANTS CATALOG (Catalog) -->
+      <section class="view" id="view-assistants">
+        <h1 class="page-title">مساعدين تمارة</h1>
+        <p class="page-subtitle">كل مساعد متخصص في نوع قرار وله أدواته. تقدر تجرّبه دلوقتي، أو تشتري <strong>خدمة واحدة بس</strong> على قد احتياج محلك من غير ما تدفع في الباقة كلها.</p>
+        <div class="agent-grid" id="assistantsGrid"></div>
+        <div class="card" style="margin-top:14px; background:var(--surface-soft);">
+          <strong style="display:block; font-size:13.5px; margin-bottom:4px;">قاعدة تمارة في الشفافية</strong>
+          <span style="font-size:13px; color:var(--ink-muted);">كل رقم بيطلع من الحساب على بيانات محلك أو من كلامك إنت، مش تخمين. واللي تمارة بتقترحه من عندها بيتكتب عليه «تقدير — محتاج تأكيد».</span>
+        </div>
+      </section>
+
+      <!-- VIEW 3: THINKING FRAMEWORKS -->
+      <section class="view" id="view-frameworks">
+        <h1 class="page-title">أطر التفكير (6 أطر)</h1>
+        <p class="page-subtitle">اختار إطار، جاوب كام سؤال سريع، وتمارة هتطلعلك كارت مرتب بمصادر كل نقطة ودرجة الثقة.</p>
+        <div class="fw-grid" id="frameworksGrid"></div>
+        <div class="card" id="frameworkFormCard"></div>
+        <div id="frameworkResultMount" style="margin-top:12px;"></div>
+      </section>
+
+      <!-- VIEW 4: LIVE SIMULATION (أبو الحسبة) -->
+      <section class="view" id="view-simulation">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:6px;">
+          <h1 class="page-title" style="margin:0;">محاكاة قرار · أبو الحسبة</h1>
+          <span class="tag tag-data">حساب فوري</span>
+        </div>
+        <p class="page-subtitle">عدّل أي رقم بأرقام محلك وشوف النتيجة في 28 يوم بسيناريو محافظ ومتفائل.</p>
+
+        <div class="seg-tabs" id="simModeTabs">
+          <button type="button" class="seg-tab active" data-mode="price_change">تغيير سعر</button>
+          <button type="button" class="seg-tab" data-mode="discount">عرض أو خصم</button>
+          <button type="button" class="seg-tab" data-mode="breakeven">نقطة التعادل</button>
+        </div>
+
+        <div class="card">
+          <form id="simForm" class="form-grid">
+            <div class="field full">
+              <label for="simProduct">اسم المنتج</label>
+              <input id="simProduct" type="text" value="التيشيرت القطن">
+            </div>
+            <div class="field">
+              <label for="simCurrentPrice">السعر دلوقتي (جنيه)</label>
+              <input id="simCurrentPrice" type="number" min="1" value="250">
+            </div>
+            <div class="field" id="simNewPriceWrap">
+              <label for="simNewPrice">السعر الجديد (جنيه)</label>
+              <input id="simNewPrice" type="number" min="1" value="275">
+            </div>
+            <div class="field" id="simDiscountWrap" style="display:none;">
+              <label for="simDiscountPct">نسبة الخصم (%)</label>
+              <input id="simDiscountPct" type="number" min="1" max="80" value="20">
+            </div>
+            <div class="field" id="simFixedWrap" style="display:none;">
+              <label for="simFixedCosts">مصاريف ثابتة/شهر (جنيه)</label>
+              <input id="simFixedCosts" type="number" min="1000" value="35000">
+            </div>
+            <div class="field">
+              <label for="simUnitCost">تكلفة القطعة (جنيه)</label>
+              <input id="simUnitCost" type="number" min="0" value="150">
+            </div>
+            <div class="field">
+              <label for="simUnits56">مبيعات آخر 56 يوم (قطعة)</label>
+              <input id="simUnits56" type="number" min="1" value="560">
+            </div>
+            <div class="field full">
+              <button type="submit" class="btn-primary" style="width:100%;">احسب المحاكاة دلوقتي</button>
+            </div>
+          </form>
+        </div>
+
+        <div id="simResultMount" style="margin-top:12px;"></div>
+      </section>
+
+      <!-- VIEW 5: WHATSAPP OWNER-ONLY VIEW -->
+      <section class="view" id="view-whatsapp">
+        <div style="display:flex; align-items:center; justify-content:space-between; margin-bottom:8px;">
+          <h1 class="page-title" style="margin:0;">نسخة واتساب</h1>
+          <button type="button" class="btn-secondary" id="copyWaBtn">نسخ الرسالة</button>
+        </div>
+        <p class="page-subtitle">نفس نتيجة محاكاتك الأخيرة جاهزة في رسالة قصيرة لصاحب المحل بس على واتساب.</p>
+
+        <div class="wa-frame" id="waFrameMount"></div>
+      </section>
+
+      <!-- VIEW 6: PRICING & SINGLE-SERVICE STORE -->
+      <section class="view" id="view-pricing">
+        <div class="pricing-hero">
+          <h2>اشترِ خدمة واحدة بس — أو الباقة الكاملة</h2>
+          <p>مش محتاج تدفع في حاجة مش هتستخدمها. تقدر تفعّل مساعد واحد بس من تمارة لمحلك، أو تختار 2+ بخصم 15%، أو تاخد الباقة الكاملة وتوفّر 57%.</p>
+        </div>
+
+        <div class="card" style="border: 2px solid var(--emerald); background: #F2FAF6; margin-bottom: 14px;">
+          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+            <div>
+              <span class="tag tag-data" style="margin-bottom:4px;">الأوفر لأصحاب المحلات · وفّر 57%</span>
+              <h3 style="font-size:17px;">باقة تمارة الكاملة (كل الـ 6 مساعدين)</h3>
+              <p style="margin:4px 0 0; font-size:13px; color:var(--ink-muted);">كل المساعدين + الـ 6 أطر + قناة واتساب الخاصة بصاحب المحل + حفظ غير محدود</p>
+            </div>
+            <div style="text-align:left; flex:none;">
+              <div style="font-size:12px; color:var(--ink-muted); text-decoration:line-through;">1,154 ج</div>
+              <div style="font-family:var(--font-display); font-size:22px; font-weight:700; color:var(--emerald);">499 ج</div>
+              <div style="font-size:11px; color:var(--ink-muted);">شهرياً</div>
+            </div>
+          </div>
+          <button type="button" class="btn-primary" style="width:100%; margin-top:10px;" id="buyBundleBtn">احجز الباقة الكاملة (499 ج/شهر)</button>
+        </div>
+
+        <div class="section-head" style="margin-top:8px;">
+          <h2>أو اختار خدمة واحدة بس (تفعيل فردي)</h2>
+          <span style="font-size:12px; color:var(--ink-muted);">اختار 1 أو أكتر</span>
+        </div>
+
+        <div id="pricingServicesMount"></div>
+
+        <div class="cart-bar" id="cartBar">
+          <div>
+            <div style="font-size:12px; color:#CBEAD9;" id="cartSummaryLabel">اختار خدمة واحدة على الأقل</div>
+            <strong style="font-size:17px;" id="cartTotalLabel">0 جنيه / شهر</strong>
+          </div>
+          <button type="button" class="btn-gold" id="openCheckoutBtn">أكمل الحجز</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation -->
+  <nav class="bottom-nav" id="mobileNav" aria-label="شريط التنقل السفلي">
+    <button class="nav-item active" data-view="home"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg><span>الرئيسية</span></button>
+    <button class="nav-item" data-view="assistants"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg><span>المساعدين</span></button>
+    <button class="nav-item" data-view="frameworks"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>الأطر</span></button>
+    <button class="nav-item" data-view="simulation"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg><span>المحاكاة</span></button>
+    <button class="nav-item" data-view="pricing"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg><span>الباقات</span></button>
+  </nav>
+
+  <!-- Shop Profile Modal -->
+  <div class="modal-backdrop" id="shopModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>أدخل بيانات محلك الحقيقية</h3>
+        <button type="button" class="close-btn" data-close="shopModal">×</button>
+      </div>
+      <p style="margin:0 0 12px; font-size:13px; color:var(--ink-muted);">البيانات بتتحفظ على جهازك بس وبتشغّل كل مساعدين تمارة على أرقامك الفعلية.</p>
+      <form id="shopForm" class="form-grid">
+        <div class="field full">
+          <label for="shopNameIn">اسم محلك أو مشروعك</label>
+          <input id="shopNameIn" type="text" required>
+        </div>
+        <div class="field full">
+          <label for="shopIndustryIn">النشاط والمنطقة</label>
+          <input id="shopIndustryIn" type="text">
+        </div>
+        <div class="field full">
+          <label for="shopProductIn">أهم منتج عندك</label>
+          <input id="shopProductIn" type="text" required>
+        </div>
+        <div class="field">
+          <label for="shopPriceIn">سعر البيع (جنيه)</label>
+          <input id="shopPriceIn" type="number" min="1" required>
+        </div>
+        <div class="field">
+          <label for="shopCostIn">تكلفة القطعة (جنيه)</label>
+          <input id="shopCostIn" type="number" min="0" required>
+        </div>
+        <div class="field">
+          <label for="shopUnitsIn">مبيعات 56 يوم (قطعة)</label>
+          <input id="shopUnitsIn" type="number" min="1" required>
+        </div>
+        <div class="field">
+          <label for="shopFixedIn">مصاريف ثابتة/شهر</label>
+          <input id="shopFixedIn" type="number" min="1000" required>
+        </div>
+        <div class="field full" style="display:flex; gap:8px; margin-top:6px;">
+          <button type="submit" class="btn-primary" style="flex:1;">حفظ وتشغيل تمارة على بياناتي</button>
+          <button type="button" class="btn-outline" id="resetDemoBtn">رجّع مثال نور</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Checkout Placeholder Modal (Zero real charges) -->
+  <div class="modal-backdrop" id="checkoutModal">
+    <div class="modal-sheet">
+      <div class="modal-head">
+        <h3>تأكيد طلب الخدمة (تجريبي)</h3>
+        <button type="button" class="close-btn" data-close="checkoutModal">×</button>
+      </div>
+      <div id="checkoutSummaryBox" style="background:var(--bg); border-radius:12px; padding:12px; margin-bottom:12px; font-size:13.5px;"></div>
+      <div id="checkoutFormWrap">
+        <form id="checkoutForm" class="form-grid">
+          <div class="field full">
+            <label for="coName">اسمك</label>
+            <input id="coName" type="text" placeholder="مثال: أحمد هلال" required>
+          </div>
+          <div class="field full">
+            <label for="coShop">اسم المحل / الشركة</label>
+            <input id="coShop" type="text" required>
+          </div>
+          <div class="field full">
+            <label for="coWa">رقم واتساب للتفعيل</label>
+            <input id="coWa" type="tel" placeholder="010xxxxxxxx" required>
+          </div>
+          <div class="field full">
+            <label for="coMethod">طريقة الدفع المفضلة عند التفعيل</label>
+            <select id="coMethod">
+              <option value="instapay">إنستاباي (InstaPay)</option>
+              <option value="vodafone_cash">فودافون كاش (Vodafone Cash)</option>
+              <option value="card">بطاقة بنكية (عند التفعيل الفعلي)</option>
+            </select>
+          </div>
+          <div class="field full">
+            <div style="font-size:12px; color:var(--ink-muted); background:#FBF1D9; padding:8px 10px; border-radius:10px;">
+              ملاحظة: ده حجز تجريبي بدون أي خصم مالي فعلي (0 جنيه دلوقتي). التفعيل بيتم بعد مراجعة فريق سباق معاك على واتساب.
+            </div>
+          </div>
+          <div class="field full">
+            <button type="submit" class="btn-primary" style="width:100%;">تأكيد الحجز التجريبي</button>
+          </div>
+        </form>
+      </div>
+      <div id="checkoutSuccessBox" style="display:none;"></div>
+    </div>
+  </div>
+
+  <script src="./tamara-engine.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
