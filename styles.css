@@ -416,6 +416,29 @@ button { cursor: pointer; }
   border-color: #E7CF94;
   color: #7A5207;
 }
+.trust-badge.weak {
+  background: var(--danger-soft);
+  border-color: #F0C7BC;
+  color: var(--danger);
+}
+.weak-lines {
+  margin-top: 10px;
+  background: var(--danger-soft);
+  color: var(--danger);
+  border-radius: 10px;
+  padding: 8px 11px;
+  font-size: 12.5px;
+}
+.weak-lines p { margin: 0 0 3px; }
+.weak-lines p:last-child { margin-bottom: 0; }
+.form-error {
+  margin: 0;
+  color: var(--danger);
+  font-size: 13px;
+  font-weight: 600;
+}
+.form-error:empty { display: none; }
+.form-error.full { grid-column: 1 / -1; }
 .provenance-box {
   margin-top: 8px;
   background: var(--bg);
@@ -798,7 +821,7 @@ button { cursor: pointer; }
   backdrop-filter: blur(10px);
   border-top: 1px solid var(--border);
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   padding: 6px 4px 10px;
   z-index: 40;
 }
@@ -813,6 +836,8 @@ button { cursor: pointer; }
   font-size: 11px;
   font-weight: 600;
   padding: 4px 2px;
+  min-width: 0;
+  white-space: nowrap;
 }
 .nav-item.active { color: var(--emerald); }
 

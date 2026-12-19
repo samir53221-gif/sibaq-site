@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css">
+  <link rel="stylesheet" href="./styles.css?v=3">
 </head>
 <body>
   <!-- Top Transparent Demo/Shop Banner -->
@@ -94,7 +94,7 @@
         <!-- Quick Start Paths -->
         <div class="section-head">
           <h2>تحب نبدأ منين؟</h2>
-          <button type="button" class="link-btn" data-go="pricing">اشترِ خدمة واحدة بس ←</button>
+          <button type="button" class="link-btn" data-go="pricing">شوف الاشتراك ←</button>
         </div>
         <div class="quick-list">
           <button type="button" class="quick-card" data-go="simulation">
@@ -115,7 +115,7 @@
             <span class="icon-box" style="background:#FBF1D9; color:#A36B0D;"><svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg></span>
             <span>
               <strong>اعرف مساعدين تمارة (6 متخصصين)</strong>
-              <span>جرّب أي مساعد أو اشترِ خدمة واحدة بس بدون الباقة الكاملة</span>
+              <span>جرّب أي مساعد واعرف بيعمل إيه</span>
             </span>
           </button>
           <button type="button" class="quick-card" data-go="whatsapp">
@@ -138,7 +138,7 @@
       <!-- VIEW 2: ASSISTANTS CATALOG (Catalog) -->
       <section class="view" id="view-assistants">
         <h1 class="page-title">مساعدين تمارة</h1>
-        <p class="page-subtitle">كل مساعد متخصص في نوع قرار وله أدواته. تقدر تجرّبه دلوقتي، أو تشتري <strong>خدمة واحدة بس</strong> على قد احتياج محلك من غير ما تدفع في الباقة كلها.</p>
+        <p class="page-subtitle">كل مساعد متخصص في نوع قرار وله أدواته. تقدر تجرّبه دلوقتي.</p>
         <div class="agent-grid" id="assistantsGrid"></div>
         <div class="card" style="margin-top:14px; background:var(--surface-soft);">
           <strong style="display:block; font-size:13.5px; margin-bottom:4px;">قاعدة تمارة في الشفافية</strong>
@@ -170,34 +170,49 @@
         </div>
 
         <div class="card">
-          <form id="simForm" class="form-grid">
+          <form id="simForm" class="form-grid" novalidate>
             <div class="field full">
               <label for="simProduct">اسم المنتج</label>
               <input id="simProduct" type="text" value="التيشيرت القطن">
             </div>
             <div class="field">
               <label for="simCurrentPrice">السعر دلوقتي (جنيه)</label>
-              <input id="simCurrentPrice" type="number" min="1" value="250">
+              <input id="simCurrentPrice" type="text" inputmode="decimal" value="250">
             </div>
             <div class="field" id="simNewPriceWrap">
               <label for="simNewPrice">السعر الجديد (جنيه)</label>
-              <input id="simNewPrice" type="number" min="1" value="275">
+              <input id="simNewPrice" type="text" inputmode="decimal" value="275">
+            </div>
+            <div class="field" id="simOfferTypeWrap" style="display:none;">
+              <label for="simOfferType">نوع العرض</label>
+              <select id="simOfferType">
+                <option value="percent">خصم بنسبة</option>
+                <option value="second">التانية بخصم</option>
+              </select>
+            </div>
+            <div class="field" id="simDaysWrap" style="display:none;">
+              <label for="simDays">أيام العرض</label>
+              <input id="simDays" type="text" inputmode="decimal" value="7">
             </div>
             <div class="field" id="simDiscountWrap" style="display:none;">
               <label for="simDiscountPct">نسبة الخصم (%)</label>
-              <input id="simDiscountPct" type="number" min="1" max="80" value="20">
+              <input id="simDiscountPct" type="text" inputmode="decimal" value="20">
+            </div>
+            <div class="field" id="simKWrap" style="display:none;">
+              <label for="simK">نسبة خصم التانية (%)</label>
+              <input id="simK" type="text" inputmode="decimal" value="50">
             </div>
             <div class="field" id="simFixedWrap" style="display:none;">
-              <label for="simFixedCosts">مصاريف ثابتة/شهر (جنيه)</label>
-              <input id="simFixedCosts" type="number" min="1000" value="35000">
+              <label for="simFixedCosts">مصاريف ثابتة في الشهر (جنيه)</label>
+              <input id="simFixedCosts" type="text" inputmode="decimal" value="35000">
             </div>
             <div class="field">
               <label for="simUnitCost">تكلفة القطعة (جنيه)</label>
-              <input id="simUnitCost" type="number" min="0" value="150">
+              <input id="simUnitCost" type="text" inputmode="decimal" value="150">
             </div>
             <div class="field">
               <label for="simUnits56">مبيعات آخر 56 يوم (قطعة)</label>
-              <input id="simUnits56" type="number" min="1" value="560">
+              <input id="simUnits56" type="text" inputmode="decimal" value="560">
             </div>
             <div class="field full">
               <button type="submit" class="btn-primary" style="width:100%;">احسب المحاكاة دلوقتي</button>
@@ -222,39 +237,25 @@
       <!-- VIEW 6: PRICING & SINGLE-SERVICE STORE -->
       <section class="view" id="view-pricing">
         <div class="pricing-hero">
-          <h2>اشترِ خدمة واحدة بس — أو الباقة الكاملة</h2>
-          <p>مش محتاج تدفع في حاجة مش هتستخدمها. تقدر تفعّل مساعد واحد بس من تمارة لمحلك، أو تختار 2+ بخصم 15%، أو تاخد الباقة الكاملة وتوفّر 57%.</p>
+          <h2>الاشتراك في تمارة</h2>
+          <p>اشتراك واحد بكل اللي في الموقع.</p>
         </div>
 
         <div class="card" style="border: 2px solid var(--emerald); background: #F2FAF6; margin-bottom: 14px;">
           <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
             <div>
-              <span class="tag tag-data" style="margin-bottom:4px;">الأوفر لأصحاب المحلات · وفّر 57%</span>
-              <h3 style="font-size:17px;">باقة تمارة الكاملة (كل الـ 6 مساعدين)</h3>
-              <p style="margin:4px 0 0; font-size:13px; color:var(--ink-muted);">كل المساعدين + الـ 6 أطر + قناة واتساب الخاصة بصاحب المحل + حفظ غير محدود</p>
+              <h3 style="font-size:17px;">باقة تمارة الكاملة</h3>
+              <p style="margin:4px 0 0; font-size:13px; color:var(--ink-muted);">المساعدين الستة والأطر الستة ومحاكاة القرار</p>
             </div>
             <div style="text-align:left; flex:none;">
-              <div style="font-size:12px; color:var(--ink-muted); text-decoration:line-through;">1,154 ج</div>
-              <div style="font-family:var(--font-display); font-size:22px; font-weight:700; color:var(--emerald);">499 ج</div>
-              <div style="font-size:11px; color:var(--ink-muted);">شهرياً</div>
+              <div style="font-family:var(--font-display); font-size:20px; font-weight:700; color:var(--emerald);">936 جنيه كل 28 يوم</div>
             </div>
           </div>
-          <button type="button" class="btn-primary" style="width:100%; margin-top:10px;" id="buyBundleBtn">احجز الباقة الكاملة (499 ج/شهر)</button>
+          <button type="button" class="btn-primary" style="width:100%; margin-top:10px;" id="planInfoBtn">اعرف أكتر عن الاشتراك</button>
         </div>
 
-        <div class="section-head" style="margin-top:8px;">
-          <h2>أو اختار خدمة واحدة بس (تفعيل فردي)</h2>
-          <span style="font-size:12px; color:var(--ink-muted);">اختار 1 أو أكتر</span>
-        </div>
-
-        <div id="pricingServicesMount"></div>
-
-        <div class="cart-bar" id="cartBar">
-          <div>
-            <div style="font-size:12px; color:#CBEAD9;" id="cartSummaryLabel">اختار خدمة واحدة على الأقل</div>
-            <strong style="font-size:17px;" id="cartTotalLabel">0 جنيه / شهر</strong>
-          </div>
-          <button type="button" class="btn-gold" id="openCheckoutBtn">أكمل الحجز</button>
+        <div class="card" style="background:var(--surface-soft);">
+          <span style="font-size:13.5px;">تفعيل مساعد واحد لوحده: سعره لسه بيتحدد.</span>
         </div>
       </section>
     </main>
@@ -266,6 +267,7 @@
     <button class="nav-item" data-view="assistants"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l2.2 5.8L20 11l-5.8 2.2L12 19l-2.2-5.8L4 11l5.8-2.2z"/></svg><span>المساعدين</span></button>
     <button class="nav-item" data-view="frameworks"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg><span>الأطر</span></button>
     <button class="nav-item" data-view="simulation"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5M4 19h16M8 15l4-4 3 3 5-6"/></svg><span>المحاكاة</span></button>
+    <button class="nav-item" data-view="whatsapp"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z"/></svg><span>واتساب</span></button>
     <button class="nav-item" data-view="pricing"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 7h12l-1 13H7L6 7z"/><path d="M9 7V5a3 3 0 0 1 6 0v2"/></svg><span>الباقات</span></button>
   </nav>
 
@@ -277,35 +279,36 @@
         <button type="button" class="close-btn" data-close="shopModal">×</button>
       </div>
       <p style="margin:0 0 12px; font-size:13px; color:var(--ink-muted);">البيانات بتتحفظ على جهازك بس وبتشغّل كل مساعدين تمارة على أرقامك الفعلية.</p>
-      <form id="shopForm" class="form-grid">
+      <form id="shopForm" class="form-grid" novalidate>
         <div class="field full">
           <label for="shopNameIn">اسم محلك أو مشروعك</label>
-          <input id="shopNameIn" type="text" required>
+          <input id="shopNameIn" type="text">
         </div>
         <div class="field full">
           <label for="shopIndustryIn">النشاط والمنطقة</label>
           <input id="shopIndustryIn" type="text">
         </div>
         <div class="field full">
-          <label for="shopProductIn">أهم منتج عندك</label>
-          <input id="shopProductIn" type="text" required>
+          <label for="shopProductIn">اسم المنتج</label>
+          <input id="shopProductIn" type="text">
         </div>
         <div class="field">
-          <label for="shopPriceIn">سعر البيع (جنيه)</label>
-          <input id="shopPriceIn" type="number" min="1" required>
+          <label for="shopPriceIn">السعر دلوقتي (جنيه)</label>
+          <input id="shopPriceIn" type="text" inputmode="decimal">
         </div>
         <div class="field">
           <label for="shopCostIn">تكلفة القطعة (جنيه)</label>
-          <input id="shopCostIn" type="number" min="0" required>
+          <input id="shopCostIn" type="text" inputmode="decimal">
         </div>
         <div class="field">
-          <label for="shopUnitsIn">مبيعات 56 يوم (قطعة)</label>
-          <input id="shopUnitsIn" type="number" min="1" required>
+          <label for="shopUnitsIn">مبيعات آخر 56 يوم (قطعة)</label>
+          <input id="shopUnitsIn" type="text" inputmode="decimal">
         </div>
         <div class="field">
-          <label for="shopFixedIn">مصاريف ثابتة/شهر</label>
-          <input id="shopFixedIn" type="number" min="1000" required>
+          <label for="shopFixedIn">مصاريف ثابتة في الشهر (جنيه)</label>
+          <input id="shopFixedIn" type="text" inputmode="decimal">
         </div>
+        <p class="form-error full" id="shopFormError" role="alert"></p>
         <div class="field full" style="display:flex; gap:8px; margin-top:6px;">
           <button type="submit" class="btn-primary" style="flex:1;">حفظ وتشغيل تمارة على بياناتي</button>
           <button type="button" class="btn-outline" id="resetDemoBtn">رجّع مثال نور</button>
@@ -314,51 +317,19 @@
     </div>
   </div>
 
-  <!-- Checkout Placeholder Modal (Zero real charges) -->
-  <div class="modal-backdrop" id="checkoutModal">
+  <!-- Subscription Info Modal (no inputs, no booking) -->
+  <div class="modal-backdrop" id="planModal">
     <div class="modal-sheet">
       <div class="modal-head">
-        <h3>تأكيد طلب الخدمة (تجريبي)</h3>
-        <button type="button" class="close-btn" data-close="checkoutModal">×</button>
+        <h3>الاشتراك في تمارة</h3>
+        <button type="button" class="close-btn" data-close="planModal">×</button>
       </div>
-      <div id="checkoutSummaryBox" style="background:var(--bg); border-radius:12px; padding:12px; margin-bottom:12px; font-size:13.5px;"></div>
-      <div id="checkoutFormWrap">
-        <form id="checkoutForm" class="form-grid">
-          <div class="field full">
-            <label for="coName">اسمك</label>
-            <input id="coName" type="text" placeholder="مثال: أحمد هلال" required>
-          </div>
-          <div class="field full">
-            <label for="coShop">اسم المحل / الشركة</label>
-            <input id="coShop" type="text" required>
-          </div>
-          <div class="field full">
-            <label for="coWa">رقم واتساب للتفعيل</label>
-            <input id="coWa" type="tel" placeholder="010xxxxxxxx" required>
-          </div>
-          <div class="field full">
-            <label for="coMethod">طريقة الدفع المفضلة عند التفعيل</label>
-            <select id="coMethod">
-              <option value="instapay">إنستاباي (InstaPay)</option>
-              <option value="vodafone_cash">فودافون كاش (Vodafone Cash)</option>
-              <option value="card">بطاقة بنكية (عند التفعيل الفعلي)</option>
-            </select>
-          </div>
-          <div class="field full">
-            <div style="font-size:12px; color:var(--ink-muted); background:#FBF1D9; padding:8px 10px; border-radius:10px;">
-              ملاحظة: ده حجز تجريبي بدون أي خصم مالي فعلي (0 جنيه دلوقتي). التفعيل بيتم بعد مراجعة فريق سباق معاك على واتساب.
-            </div>
-          </div>
-          <div class="field full">
-            <button type="submit" class="btn-primary" style="width:100%;">تأكيد الحجز التجريبي</button>
-          </div>
-        </form>
-      </div>
-      <div id="checkoutSuccessBox" style="display:none;"></div>
+      <p style="margin:0 0 12px; font-size:14px;">الاشتراك في تمارة 936 جنيه كل 28 يوم. الحجز من الموقع ده لسه مش مفتوح.</p>
+      <button type="button" class="btn-primary" style="width:100%;" data-close="planModal">تمام</button>
     </div>
   </div>
 
-  <script src="./tamara-engine.js"></script>
-  <script src="./app.js"></script>
+  <script src="./tamara-engine.js?v=3"></script>
+  <script src="./app.js?v=3"></script>
 </body>
 </html>
