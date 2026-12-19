@@ -14,7 +14,8 @@
   const ASSISTANTS = [
     {
       id: "abu-elhesba",
-      name: "أبو الحسبة",
+      icon: '<svg viewBox="0 0 24 24" width="__S__" height="__S__" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M8 7h8"/><path d="M8 12h.01M12 12h.01M16 12h.01M8 16h.01M12 16h.01M16 16h.01"/></svg>',
+      name: "محلل الأرباح",
       role: "مساعد الأرقام والمحاكاة",
       color: "#0B6B53",
       tint: "#DDF0E7",
@@ -31,8 +32,9 @@
     },
     {
       id: "mizan-elseer",
-      name: "ميزان السعر",
-      role: "مساعد التسعير الذكي",
+      icon: '<svg viewBox="0 0 24 24" width="__S__" height="__S__" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.6 13.4 13.4 20.6a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8z"/><path d="M7.5 7.5h.01"/></svg>',
+      name: "خبير التسعير",
+      role: "تسعير المنتجات وحماية هامش الربح",
       color: "#C47D12",
       tint: "#FBF1D9",
       priceEgp: 149,
@@ -49,7 +51,8 @@
     },
     {
       id: "elkashaf",
-      name: "الكشّاف",
+      icon: '<svg viewBox="0 0 24 24" width="__S__" height="__S__" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>',
+      name: "محلل الأداء",
       role: "مساعد التحليل والتشخيص",
       color: "#1B6B85",
       tint: "#DCEEF4",
@@ -67,8 +70,9 @@
     },
     {
       id: "elmostashar",
-      name: "المستشار",
-      role: "مساعد القرارات الكبيرة",
+      icon: '<svg viewBox="0 0 24 24" width="__S__" height="__S__" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m15.5 8.5-2 5-5 2 2-5z"/></svg>',
+      name: "مستشار القرارات",
+      role: "مقارنة الاختيارات وتقييم المخاطر",
       color: "#6A4799",
       tint: "#EDE6F7",
       priceEgp: 249,
@@ -85,8 +89,9 @@
     },
     {
       id: "sanea-elorood",
-      name: "صانع العروض",
-      role: "مساعد التسويق والعروض",
+      icon: '<svg viewBox="0 0 24 24" width="__S__" height="__S__" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 11 15-6v14L3 13z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>',
+      name: "مسؤول التسويق",
+      role: "العروض والحملات وجذب الزباين",
       color: "#C2552D",
       tint: "#FAE8E0",
       priceEgp: 179,
@@ -102,8 +107,9 @@
     },
     {
       id: "modir-elmabeat",
-      name: "مدير المبيعات",
-      role: "مساعد واتساب وإغلاق البيع",
+      icon: '<svg viewBox="0 0 24 24" width="__S__" height="__S__" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20.5l1.4-5.1A8 8 0 1 1 21 12z"/></svg>',
+      name: "مسؤول مبيعات واتساب",
+      role: "الرد على العملاء وإتمام البيع",
       color: "#227A4B",
       tint: "#DCF3E6",
       priceEgp: 179,
@@ -122,12 +128,12 @@
   const BUNDLE_PRICE_EGP = 499;
 
   const FRAMEWORKS = [
-    { id: "swot", name: "نقط القوة والضعف", questions: "لحد 5 أسئلة", assistantId: "elkashaf", assistantName: "الكشّاف", desc: "صورة كاملة لمحلك بمصادر واضحة لكل نقطة وتنبيه على التقديرات" },
-    { id: "breakeven", name: "نقطة التعادل", questions: "لحد 3 أسئلة", assistantId: "abu-elhesba", assistantName: "أبو الحسبة", desc: "تعرف تبيع كام قطعة في اليوم والشهر عشان تغطي كل مصاريفك" },
-    { id: "price_range", name: "نطاق السعر المقبول", questions: "لحد 4 أسئلة", assistantId: "mizan-elseer", assistantName: "ميزان السعر", desc: "تحدد السعر اللي يكسبك وما يطفّشش الزبون" },
-    { id: "decision_matrix", name: "مصفوفة القرار", questions: "لحد 4 أسئلة", assistantId: "elmostashar", assistantName: "المستشار", desc: "تقارن بين اختياراتك الكبيرة بدرجات وأوزان واضحة" },
-    { id: "pareto", name: "تحليل 80/20", questions: "سؤال واحد", assistantId: "elkashaf", assistantName: "الكشّاف", desc: "تكشف المنتجات القليلة اللي شايلة أغلب مكسب محلك" },
-    { id: "premortem", name: "ما قبل الفشل", questions: "لحد 3 أسئلة", assistantId: "elmostashar", assistantName: "المستشار", desc: "تشوف إيه اللي ممكن يبوّظ خطتك قبل ما تصرف جنيه وتأمن نفسك" }
+    { id: "swot", name: "نقط القوة والضعف", questions: "لحد 5 أسئلة", assistantId: "elkashaf", assistantName: "محلل الأداء", desc: "صورة كاملة لمحلك بمصادر واضحة لكل نقطة وتنبيه على التقديرات" },
+    { id: "breakeven", name: "نقطة التعادل", questions: "لحد 3 أسئلة", assistantId: "abu-elhesba", assistantName: "محلل الأرباح", desc: "تعرف تبيع كام قطعة في اليوم والشهر عشان تغطي كل مصاريفك" },
+    { id: "price_range", name: "نطاق السعر المقبول", questions: "لحد 4 أسئلة", assistantId: "mizan-elseer", assistantName: "خبير التسعير", desc: "تحدد السعر اللي يكسبك وما يطفّشش الزبون" },
+    { id: "decision_matrix", name: "مصفوفة القرار", questions: "لحد 4 أسئلة", assistantId: "elmostashar", assistantName: "مستشار القرارات", desc: "تقارن بين اختياراتك الكبيرة بدرجات وأوزان واضحة" },
+    { id: "pareto", name: "تحليل 80/20", questions: "سؤال واحد", assistantId: "elkashaf", assistantName: "محلل الأداء", desc: "تكشف المنتجات القليلة اللي شايلة أغلب مكسب محلك" },
+    { id: "premortem", name: "ما قبل الفشل", questions: "لحد 3 أسئلة", assistantId: "elmostashar", assistantName: "مستشار القرارات", desc: "تشوف إيه اللي ممكن يبوّظ خطتك قبل ما تصرف جنيه وتأمن نفسك" }
   ];
 
   const DEFAULT_SHOP = {
@@ -225,7 +231,7 @@
       return {
         mode: "price_change",
         assistantId: "abu-elhesba",
-        assistantName: "أبو الحسبة",
+        assistantName: "محلل الأرباح",
         title: "لو غيّرت سعر " + product + " من " + fmt(currentPrice) + " لـ " + fmt(newPrice) + " جنيه (" + pct(priceChangePct) + ")",
         subtitle: "النتيجة المتوقعة في 28 يوم لـ " + shopName,
         inputsSummary: [
@@ -279,7 +285,7 @@
       return {
         mode: "discount",
         assistantId: "abu-elhesba",
-        assistantName: "أبو الحسبة",
+        assistantName: "محلل الأرباح",
         title: "لو عملت خصم " + discountPct + "% على " + product + " (من " + fmt(currentPrice) + " لـ " + fmt(discPrice) + " جنيه)",
         subtitle: "تأثير العرض على الربح خلال 28 يوم لـ " + shopName,
         inputsSummary: [
@@ -324,7 +330,7 @@
     return {
       mode: "breakeven",
       assistantId: "abu-elhesba",
-      assistantName: "أبو الحسبة",
+      assistantName: "محلل الأرباح",
       title: "نقطة التعادل لـ " + shopName + " (" + product + ")",
       subtitle: "أقل مبيعات تغطي الإيجار والمرتبات والمصاريف الثابتة",
       inputsSummary: [
@@ -366,7 +372,7 @@
       return {
         frameworkId: "swot",
         assistantId: "elkashaf",
-        assistantName: "الكشّاف",
+        assistantName: "محلل الأداء",
         title: "نقط القوة والضعف: " + shopName,
         subtitle: "كارت تفكير مرتب — كل بند عليه مصدره بوضوح",
         sections: [
@@ -429,7 +435,7 @@
       return {
         frameworkId: "price_range",
         assistantId: "mizan-elseer",
-        assistantName: "ميزان السعر",
+        assistantName: "خبير التسعير",
         title: "نطاق السعر المقبول: " + product,
         subtitle: "تحليل حساسية السعر (Van Westendorp) لـ " + shopName,
         metrics: [
@@ -455,7 +461,7 @@
         confidence: { level: "عالية", sourcesCount: 4, assumptionsCount: 1, label: "الثقة: عالية — مبنية على 4 مصادر وافتراض واحد" },
         sources: [
           { text: "كلامك: تكلفة القطعة (" + fmt(cost) + " ج) وأربع نقاط حساسية السعر", tag: "user" },
-          { text: "معادلة ميزان السعر: التسعير النفسي + حماية الهامش", tag: "data" }
+          { text: "معادلة خبير التسعير: التسعير النفسي + حماية الهامش", tag: "data" }
         ]
       };
     }
@@ -477,7 +483,7 @@
       return {
         frameworkId: "decision_matrix",
         assistantId: "elmostashar",
-        assistantName: "المستشار",
+        assistantName: "مستشار القرارات",
         title: "مصفوفة القرار لـ " + shopName,
         subtitle: "مقارنة موزونة: الربح 35% · أمان المخاطرة 25% · سرعة العائد 20% · خفة التكلفة 20%",
         metrics: ranked.map(function (r, i) {
@@ -501,7 +507,7 @@
         confidence: { level: "عالية", sourcesCount: 3, assumptionsCount: 1, label: "الثقة: عالية — مبنية على تقييماتك و4 أوزان واضحة" },
         sources: [
           { text: "كلامك: التلات اختيارات وتقييم الربح والمخاطرة والتكلفة لكل اختيار", tag: "user" },
-          { text: "نموذج المستشار: أوزان أمان السيولة للمشروعات الصغيرة والمتوسطة", tag: "estimate" }
+          { text: "نموذج مستشار القرارات: أوزان أمان السيولة للمشروعات الصغيرة والمتوسطة", tag: "estimate" }
         ]
       };
     }
@@ -536,7 +542,7 @@
       return {
         frameworkId: "pareto",
         assistantId: "elkashaf",
-        assistantName: "الكشّاف",
+        assistantName: "محلل الأداء",
         title: "تحليل 80/20 لمنتجات " + shopName,
         subtitle: "إجمالي المبيعات المحلّلة: " + fmt(total) + " جنيه",
         metrics: [
@@ -572,7 +578,7 @@
       return {
         frameworkId: "premortem",
         assistantId: "elmostashar",
-        assistantName: "المستشار",
+        assistantName: "مستشار القرارات",
         title: "تحليل ما قبل الفشل: " + plan,
         subtitle: "ميزانية مقترحة: " + fmt(budget) + " جنيه — إزاي تحمي فلوسك قبل ما تبدأ",
         sections: [
@@ -600,7 +606,7 @@
         confidence: { level: "متوسطة", sourcesCount: 2, assumptionsCount: 2, label: "الثقة: متوسطة — مبنية على خطتك وقواعد إدارة المخاطر" },
         sources: [
           { text: "كلامك: تفاصيل الخطة والميزانية (" + fmt(budget) + " ج) وأكبر مخاوفك", tag: "user" },
-          { text: "خبرة المستشار في فشل التوسع السريع في السوق المصري", tag: "estimate" }
+          { text: "خبرة مستشار القرارات في فشل التوسع السريع في السوق المصري", tag: "estimate" }
         ]
       };
     }
@@ -609,7 +615,7 @@
     return {
       frameworkId: "breakeven",
       assistantId: "abu-elhesba",
-      assistantName: "أبو الحسبة",
+      assistantName: "محلل الأرباح",
       title: sim.title,
       subtitle: sim.subtitle,
       metrics: sim.inputsSummary.map(function (x, idx) { return { label: x.label, value: x.value, accent: idx === 2 }; }),
@@ -705,7 +711,7 @@
         bullets: fw.sections[0].items.map(function (x) { return x.text; }).concat(["تقدر تدخل أرقام منتجاتك الحقيقية في إطار تحليل 80/20 أو نقط القوة والضعف."]),
         confidence: fw.confidence,
         sources: fw.sources,
-        ctaLabel: "افتح كارت الكشّاف",
+        ctaLabel: "افتح كارت محلل الأداء",
         ctaView: "frameworks",
         frameworkId: "swot"
       };
@@ -758,7 +764,7 @@
       bullets: [
         "رد جاهز للنسخ: «حقك تسأل يا فندم، " + shop.product + " ده خامته ممتازة وبيعيش معاك من غير ما يوبر أو يبهت. ولو حابب قيمة أعلى، عاملين عرض النهاردة على القطعتين هينزللك سعر القطعة بشكل ممتاز — تحب أبعتلك المقاسات المتاحة؟»",
         "رسالة متابعة بعد 24 ساعة: «مساء الخير يا فندم، حجزتلك المقاس اللي سألت عليه في محلنا لحد بالليل قبل ما يخلص — لو لسه محتاجه قولي.»",
-        "تقدر تفعّل خدمة «مدير المبيعات» لوحدها بـ 179 جنيه في الشهر بدون ما تشترك في الباقة الكاملة."
+        "تقدر تفعّل خدمة «مسؤول مبيعات واتساب» لوحدها بـ 179 جنيه في الشهر بدون ما تشترك في الباقة الكاملة."
       ],
       confidence: { level: "عالية", sourcesCount: 2, assumptionsCount: 1, label: "الثقة: عالية — مبنية على بيانات منتجك وأفضل ردود المبيعات" },
       sources: [

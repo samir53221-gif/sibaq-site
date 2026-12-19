@@ -159,7 +159,7 @@
     mount.innerHTML =
       '<div class="card answer-card">' +
         '<div class="answer-head">' +
-          '<span class="agent-disc" style="background:' + r.assistant.tint + "; color:" + r.assistant.color + ';">' + esc(r.assistant.name.charAt(0)) + "</span>" +
+          '<span class="agent-disc" style="background:' + r.assistant.tint + "; color:" + r.assistant.color + ';">' + (r.assistant.icon ? r.assistant.icon.replace(/__S__/g, "17") : esc(r.assistant.name.charAt(0))) + "</span>" +
           '<div><strong style="display:block; font-size:14.5px;">' + esc(r.assistant.name) + ' · تمارة</strong><span style="font-size:12px; color:var(--ink-muted);">' + esc(r.assistant.role) + "</span></div>" +
           '<button type="button" class="btn-outline" style="margin-right:auto; padding:5px 9px; font-size:11.5px;" data-buy-one="' + r.assistant.id + '">اشترِ ' + esc(r.assistant.name) + " لوحده</button>" +
         "</div>" +
@@ -214,7 +214,7 @@
         '<article class="agent-card">' +
           '<div class="agent-top">' +
             '<div class="agent-id-block">' +
-              '<span class="agent-emblem" style="background:' + a.tint + "; color:" + a.color + ';">' + esc(a.name.charAt(0)) + "</span>" +
+              '<span class="agent-emblem" style="background:' + a.tint + "; color:" + a.color + ';">' + (a.icon ? a.icon.replace(/__S__/g, "24") : esc(a.name.charAt(0))) + "</span>" +
               '<div><h3 style="font-size:16px;">' + esc(a.name) + '</h3><span style="font-size:12.5px; color:var(--ink-muted);">' + esc(a.role) + "</span></div>" +
             "</div>" +
             '<span class="price-pill">' + E.fmt(a.priceEgp) + " ج/شهر</span>" +
@@ -451,7 +451,7 @@
       document.getElementById(provId).classList.toggle("open");
     });
     document.getElementById("saveSimBtn").addEventListener("click", function () {
-      pushSaved({ type: "محاكاة · أبو الحسبة", when: "دلوقتي", title: r.title, confidence: r.confidence.label, view: "simulation" });
+      pushSaved({ type: "محاكاة · محلل الأرباح", when: "دلوقتي", title: r.title, confidence: r.confidence.label, view: "simulation" });
       document.getElementById("saveSimBtn").textContent = "اتحفظت ✓";
     });
     document.getElementById("goWaBtn").addEventListener("click", function () {
