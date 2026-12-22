@@ -70,31 +70,21 @@
         <h1 class="page-title">فكّر معايا قبل ما تقرر</h1>
         <p class="page-subtitle">اسأل تمارة عن سعر أو عرض أو خطة، وهي تختار المساعد المناسب وتحسبهالك بأرقام محلك وتقولك واثقة قد إيه.</p>
 
-        <!-- SIBAQ Gradient Composer -->
-        <div class="composer-wrap">
-          <div class="composer-inner">
-            <div class="pill-row" id="composerPills"></div>
-            <form class="composer-row" id="askForm">
-              <input id="askInput" class="composer-input" type="text" placeholder="إيه القرار اللي في دماغك؟ (مثال: لو رفعت السعر لـ 280...)" autocomplete="off">
-              <button type="submit" class="btn-primary">اسأل تمارة</button>
-            </form>
+        <!-- Tamara CTA (replaces the demo «اسأل تمارة» box) -->
+        <div class="card tamara-cta" id="tamaraCta" style="border:2px solid var(--emerald); background:#F2FAF6;">
+          <p class="offer-line" style="margin:0 0 12px; font-size:15px; font-weight:600;">أدوات حساب الأرباح والمحاكاة مجانية بالكامل لأصحاب المحلات — واشترك في مساعدتك الذكية «تمارة» بـ 225 جنيه كل 28 يوم (شامل الضريبة 14%) لأول 100 مشترك مؤسس، بدلاً من 275 جنيه.</p>
+          <div class="cta-buttons" style="display:flex; gap:8px; flex-wrap:wrap;">
+            <a class="btn-primary" style="flex:1 1 200px; text-align:center; text-decoration:none; display:inline-flex; align-items:center; justify-content:center;" href="https://app.sibaq.ai" target="_blank" rel="noopener noreferrer">افتح تمارة على الويب</a>
+            <a class="btn-secondary" style="flex:1 1 200px; text-align:center; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; min-height:42px;" href="https://t.me/AhmedTamara_bot" target="_blank" rel="noopener noreferrer">كلّم تمارة على تليجرام</a>
           </div>
         </div>
-
-        <div class="starter-chips" id="starterChips">
-          <button type="button" class="starter-chip" data-q="لو عملت خصم 20% لمدة أسبوع، هكسب ولا هخسر؟">خصم 20% هكسب ولا هخسر؟</button>
-          <button type="button" class="starter-chip" data-q="الجاكيت الجديد تكلفته 420 جنيه، أسعّره بكام؟">أسعّر منتج جديد بكام؟</button>
-          <button type="button" class="starter-chip" data-q="إيه المنتجات اللي شايلة المحل؟">إيه اللي شايل المحل؟</button>
-          <button type="button" class="starter-chip" data-q="الزبون قالي السعر غالي على واتساب أرد إزاي؟">رد واتساب على «غالي»</button>
-        </div>
-
-        <!-- Live Answer Container -->
+        <!-- Answer container kept (hidden until filled) for «جرّب المساعد» from the assistants page -->
         <div id="homeAnswerMount"></div>
 
         <!-- Quick Start Paths -->
         <div class="section-head">
           <h2>تحب نبدأ منين؟</h2>
-          <button type="button" class="link-btn" data-go="pricing">شوف الاشتراك ←</button>
+          <a class="link-btn" href="https://app.sibaq.ai" target="_blank" rel="noopener noreferrer">شوف الاشتراك ←</a>
         </div>
         <div class="quick-list">
           <button type="button" class="quick-card" data-go="simulation">
@@ -149,7 +139,7 @@
       <!-- VIEW 3: THINKING FRAMEWORKS -->
       <section class="view" id="view-frameworks">
         <h1 class="page-title">أطر التفكير (6 أطر)</h1>
-        <p class="page-subtitle">اختار إطار، جاوب كام سؤال سريع، وتمارة هتطلعلك كارت مرتب بمصادر كل نقطة ودرجة الثقة.</p>
+        <p class="page-subtitle">اختار إطار، جاوب كام سؤال سريع، وتمارة هتطلعلك كارت مرتب بمصادر كل نقطة ودرجة الثقة. مجاني، وبياناتك بتتحفظ على جهازك بس.</p>
         <div class="fw-grid" id="frameworksGrid"></div>
         <div class="card" id="frameworkFormCard"></div>
         <div id="frameworkResultMount" style="margin-top:12px;"></div>
@@ -161,7 +151,7 @@
           <h1 class="page-title" style="margin:0;">محاكاة قرار · محلل الأرباح</h1>
           <span class="tag tag-data">حساب فوري</span>
         </div>
-        <p class="page-subtitle">عدّل أي رقم بأرقام محلك وشوف النتيجة في 28 يوم بسيناريو محافظ ومتفائل.</p>
+        <p class="page-subtitle">عدّل أي رقم بأرقام محلك وشوف النتيجة في 28 يوم بسيناريو محافظ ومتفائل. مجاني، وبياناتك بتتحفظ على جهازك بس.</p>
 
         <div class="seg-tabs" id="simModeTabs">
           <button type="button" class="seg-tab active" data-mode="price_change">تغيير سعر</button>
@@ -242,21 +232,12 @@
         </div>
 
         <div class="card" style="border: 2px solid var(--emerald); background: #F2FAF6; margin-bottom: 14px;">
-          <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
-            <div>
-              <h3 style="font-size:17px;">باقة تمارة الكاملة</h3>
-              <p style="margin:4px 0 0; font-size:13px; color:var(--ink-muted);">المساعدين الستة والأطر الستة ومحاكاة القرار</p>
-            </div>
-            <div style="text-align:left; flex:none;">
-              <div style="font-family:var(--font-display); font-size:20px; font-weight:700; color:var(--emerald);">936 جنيه كل 28 يوم</div>
-            </div>
-          </div>
-          <button type="button" class="btn-primary" style="width:100%; margin-top:10px;" id="planInfoBtn">اعرف أكتر عن الاشتراك</button>
+          <h3 style="font-size:17px;">باقة تمارة الكاملة</h3>
+          <p style="margin:4px 0 0; font-size:13px; color:var(--ink-muted);">المساعدين الستة والأطر الستة ومحاكاة القرار</p>
+          <p class="offer-line" style="margin:10px 0 0; font-size:15px; font-weight:600;">أدوات حساب الأرباح والمحاكاة مجانية بالكامل لأصحاب المحلات — واشترك في مساعدتك الذكية «تمارة» بـ 225 جنيه كل 28 يوم (شامل الضريبة 14%) لأول 100 مشترك مؤسس، بدلاً من 275 جنيه.</p>
+          <a class="btn-primary" style="display:flex; align-items:center; justify-content:center; width:100%; margin-top:10px; text-decoration:none;" id="subscribeBtn" href="https://app.sibaq.ai" target="_blank" rel="noopener noreferrer">اشترك الآن</a>
         </div>
 
-        <div class="card" style="background:var(--surface-soft);">
-          <span style="font-size:13.5px;">تفعيل مساعد واحد لوحده: سعره لسه بيتحدد.</span>
-        </div>
       </section>
     </main>
   </div>
@@ -317,17 +298,15 @@
     </div>
   </div>
 
-  <!-- Subscription Info Modal (no inputs, no booking) -->
-  <div class="modal-backdrop" id="planModal">
-    <div class="modal-sheet">
-      <div class="modal-head">
-        <h3>الاشتراك في تمارة</h3>
-        <button type="button" class="close-btn" data-close="planModal">×</button>
-      </div>
-      <p style="margin:0 0 12px; font-size:14px;">الاشتراك في تمارة 936 جنيه كل 28 يوم. الحجز من الموقع ده لسه مش مفتوح.</p>
-      <button type="button" class="btn-primary" style="width:100%;" data-close="planModal">تمام</button>
-    </div>
-  </div>
+  <!-- Footer: legal identity -->
+  <footer class="site-footer" style="padding:18px 16px 90px; font-size:12.5px; color:var(--ink-muted); text-align:center; line-height:1.9;">
+    <p style="margin:0;">تمارة مملوكة لـ MAZALLA LLC (الولايات المتحدة)، وتشغّلها في مصر شركة سباق للذكاء الاصطناعي / SIBAQ AI — شركة الشخص الواحد، قانون 72 لسنة 2017.</p>
+    <p style="margin:4px 0 0;">
+      <a href="https://sibaq.ai/privacy/" target="_blank" rel="noopener noreferrer">سياسة الخصوصية</a> ·
+      <a href="https://sibaq.ai/terms/" target="_blank" rel="noopener noreferrer">الشروط</a> ·
+      <a href="https://sibaq.ai/data-deletion/" target="_blank" rel="noopener noreferrer">حذف البيانات</a>
+    </p>
+  </footer>
 
   <script src="./tamara-engine.js?v=3"></script>
   <script src="./app.js?v=3"></script>

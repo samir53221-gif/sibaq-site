@@ -129,7 +129,6 @@
     { id: "premortem", name: "ما قبل الفشل", questions: "لحد 3 أسئلة", assistantId: "elmostashar", assistantName: "مستشار القرارات", desc: "تشوف إيه اللي ممكن يبوّظ خطتك قبل ما تصرف جنيه وتأمن نفسك" }
   ];
 
-  const PLAN_PRICE_EGP = 936;
   const PLAN_PERIOD_DAYS = 28;
 
   const DEFAULT_SHOP = {
@@ -1390,7 +1389,6 @@
     LABELS: LABELS,
     DEFAULT_SHOP: DEFAULT_SHOP,
     NOUR_PARETO_LINES: NOUR_PARETO_LINES,
-    PLAN_PRICE_EGP: PLAN_PRICE_EGP,
     PLAN_PERIOD_DAYS: PLAN_PERIOD_DAYS,
     fmt: fmt,
     pct: pct,

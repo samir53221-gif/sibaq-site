@@ -367,6 +367,7 @@
 
   function renderComposerPills() {
     const mount = document.getElementById("composerPills");
+    if (!mount) return; // demo «اسأل تمارة» box removed (lead-magnet change)
     let html = '<button type="button" class="pill ' + (!state.selectedAssistantId ? "active" : "") + '" data-pick="">تمارة تختار تلقائي</button>';
     E.ASSISTANTS.forEach(function (a) {
       const act = state.selectedAssistantId === a.id ? "active" : "";
@@ -504,7 +505,8 @@
         const a = E.getAssistant(btn.getAttribute("data-try-agent"));
         state.selectedAssistantId = a.id;
         renderComposerPills();
-        document.getElementById("askInput").value = a.sampleQuestion;
+        const askInput = document.getElementById("askInput");
+        if (askInput) askInput.value = a.sampleQuestion;
         switchView("home");
         runAsk(a.sampleQuestion, a.id);
       });
@@ -757,7 +759,8 @@
     afterShopChange();
   });
 
-  document.getElementById("askForm").addEventListener("submit", function (ev) {
+  const askForm = document.getElementById("askForm");
+  if (askForm) askForm.addEventListener("submit", function (ev) {
     ev.preventDefault();
     runAsk();
   });
@@ -786,17 +789,13 @@
     runSim(true);
   });
 
-  document.getElementById("planInfoBtn").addEventListener("click", function () {
-    document.getElementById("planModal").classList.add("open");
-  });
-
   // Support URL hash deep-linking (#view=assistants, #demo=ask)
   function applyHash() {
     const h = (location.hash || "").replace(/^#/, "");
     const params = new URLSearchParams(h);
     const v = params.get("view");
     if (v && document.getElementById("view-" + v)) switchView(v);
-    if (params.get("demo") === "ask") {
+    if (params.get("demo") === "ask" && document.getElementById("askInput")) {
       document.getElementById("askInput").value = "لو عملت خصم 20% لمدة أسبوع، هكسب ولا هخسر؟";
       runAsk("لو عملت خصم 20% لمدة أسبوع، هكسب ولا هخسر؟", "abu-elhesba");
     }

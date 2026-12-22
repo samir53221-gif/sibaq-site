@@ -449,7 +449,7 @@ test("whatsapp pack", function () {
 test("removed pricing exports", function () {
   assert.strictEqual(E.BUNDLE_PRICE_EGP, undefined);
   assert.strictEqual(E.calculateCart, undefined);
-  assert.strictEqual(E.PLAN_PRICE_EGP, 936);
+  assert.strictEqual(E.PLAN_PRICE_EGP, undefined); // old 936 price removed (lead-magnet change)
   assert.strictEqual(E.PLAN_PERIOD_DAYS, 28);
   E.ASSISTANTS.forEach(function (a) { assert.strictEqual(a.priceEgp, undefined); });
 });
