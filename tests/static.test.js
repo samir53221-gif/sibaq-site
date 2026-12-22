@@ -84,11 +84,11 @@ test("no old subscription price (225 / 275) is left", function () {
   ["index.html", "app.js", "tamara-engine.js", "manifest.webmanifest"].forEach(function (f) {
     const s = read(f);
     assert.ok(!/225\s*جنيه/.test(s) && !s.includes("بـ225"), f + " has 225");
-    // 275 is allowed only as the simulator sample new price and as the 500-pack credit
-    const allowed = ['id="simNewPrice" type="text" inputmode="decimal" value="275"', "275 جنيه رصيد", "newPrice: 275"];
+    // 275 is allowed only as the simulator sample new price
+    const allowed = ['id="simNewPrice" type="text" inputmode="decimal" value="275"', "newPrice: 275"];
     let rest = s;
     allowed.forEach(function (a) { rest = rest.split(a).join(""); });
-    assert.ok(!rest.includes("275"), f + " has 275 outside the simulator sample / top-up credit");
+    assert.ok(!rest.includes("275"), f + " has 275 outside the simulator sample");
   });
   ["300", "350"].forEach(function (n) { assert.ok(OFFER.includes(n), "offer missing " + n); });
 });
@@ -148,9 +148,9 @@ test("the not-including-tax note sits next to every price", function () {
   const items = s.match(/<li class="topup-item"[\s\S]*?<\/li>/g) || [];
   assert.strictEqual(items.length, 3);
   items.forEach(function (it) { assert.ok(it.includes(VAT_NOTE), "top-up without note: " + it); });
-  [["100", "50"], ["200", "100"], ["500", "275"]].forEach(function (pair, i) {
-    assert.ok(items[i].includes("باقة " + pair[0] + " جنيه"), "top-up " + pair[0]);
-    assert.ok(items[i].includes(pair[1] + " جنيه رصيد"), "credit " + pair[1]);
+  ["100", "200", "500"].forEach(function (price, i) {
+    assert.ok(items[i].includes("باقة " + price + " جنيه"), "top-up " + price);
+
   });
   // any other visible text block that shows a subscription/top-up price must carry the note too
   const visible = s.replace(/<!--[\s\S]*?-->/g, "").replace(/<(script|style)[\s\S]*?<\/\1>/g, "");
@@ -186,4 +186,21 @@ test("home CTA: web button says «كلّم تمارة على الويب» and li
   assert.ok(web && web[0].includes('href="https://app.sibaq.ai"'), "web button");
   const tg = s.match(/<a[^>]*>كلّم تمارة على تليجرام<\/a>/);
   assert.ok(tg && tg[0].includes('href="https://t.me/AhmedTamara_bot"'), "telegram button");
+});
+
+test("top-ups show only the pack price and the not-including-tax note; no credit amount or price breakdown (Ahmed 22 Dec 2:57 AM CST)", function () {
+  const s = read("index.html");
+  const items = s.match(/<li class="topup-item"[\s\S]*?<\/li>/g) || [];
+  assert.strictEqual(items.length, 3);
+  ["100", "200", "500"].forEach(function (price, i) {
+    const txt = items[i].replace(/<[^>]*>/g, "").replace(/\s+/g, " ").trim();
+    assert.strictEqual(txt, "باقة " + price + " جنيه غير شامل ضريبة القيمة المضافة (14%) ورسوم الدفع", "top-up text: " + txt);
+  });
+  // strip the approved offer lines (Ahmed's own wording mentions the 75 EGP usage credit), then no breakdown anywhere
+  ["index.html", "app.js", "tamara-engine.js", "manifest.webmanifest"].forEach(function (f) {
+    let rest = read(f).replace(/<p class="offer-line"[^>]*>[\s\S]*?<\/p>/g, "");
+    ["بتديك", "بتدي ", "رصيد استخدام", "جنيه رصيد", "هامش الربح بتاعنا", "صافي للشركة", "صافي ربح", "محسوب من", "بعد خصم"].forEach(function (w) {
+      assert.ok(!rest.includes(w), f + " explains a price: " + w);
+    });
+  });
 });
