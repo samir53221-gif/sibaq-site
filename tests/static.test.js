@@ -27,7 +27,7 @@ FILES.forEach(function (f) {
   });
 });
 
-const OFFER = "أدوات حساب الأرباح والمحاكاة مجانية بالكامل لأصحاب المحلات — تمارة بـ300 جنيه كل 28 يوم لأول 100 مشترك (سعر المؤسسين)، وبعدهم 350 جنيه — الأسعار غير شاملة ضريبة القيمة المضافة (14%) ورسوم الدفع، ويشمل الاشتراك رصيد استخدام ذكي بقيمة 75 جنيه كل 28 يوم مع إمكانية شحن باقات إضافية في أي وقت.";
+const OFFER = "أدوات حساب الأرباح والمحاكاة مجانية بالكامل لأصحاب المحلات — تمارة بـ 300 جنيه كل 28 يوم لأول 100 مشترك (سعر المؤسسين)، وبعدهم 350 جنيه — الأسعار غير شاملة ضريبة القيمة المضافة (14%) ورسوم الدفع، ويشمل الاشتراك رصيد استخدام ذكي بقيمة 75 جنيه كل 28 يوم مع إمكانية شحن باقات إضافية في أي وقت.";
 
 test("index.html shows the one approved offer line", function () {
   assert.ok(read("index.html").includes(OFFER));
@@ -120,7 +120,7 @@ const VAT_NOTE = "غير شامل ضريبة القيمة المضافة (14%) �
 
 test("approved price line (Ahmed 22 Dec 2:33 AM CST) appears in both offer places", function () {
   const s = read("index.html");
-  const approved = "تمارة بـ300 جنيه كل 28 يوم لأول 100 مشترك (سعر المؤسسين)، وبعدهم 350 جنيه — الأسعار غير شاملة ضريبة القيمة المضافة (14%) ورسوم الدفع، ويشمل الاشتراك رصيد استخدام ذكي بقيمة 75 جنيه كل 28 يوم مع إمكانية شحن باقات إضافية في أي وقت.";
+  const approved = "تمارة بـ 300 جنيه كل 28 يوم لأول 100 مشترك (سعر المؤسسين)، وبعدهم 350 جنيه — الأسعار غير شاملة ضريبة القيمة المضافة (14%) ورسوم الدفع، ويشمل الاشتراك رصيد استخدام ذكي بقيمة 75 جنيه كل 28 يوم مع إمكانية شحن باقات إضافية في أي وقت.";
   assert.ok(s.includes(approved));
   assert.strictEqual(s.split('class="offer-line"').length - 1, 2);
   assert.strictEqual(s.split(OFFER).length - 1, 2);
@@ -160,5 +160,21 @@ test("the not-including-tax note sits next to every price", function () {
     if (/(225|275|300|350|100|200|500)\s*جنيه/.test(txt) && /اشتراك|مشترك|باقة|شحن/.test(txt)) {
       assert.ok(/غير شامل[ة]? ضريبة القيمة المضافة \(14%\) ورسوم الدفع/.test(txt), "price without note: " + txt);
     }
+  });
+});
+
+test("approved line has the space after بـ exactly as Ahmed wrote it (2:37 AM CST circular)", function () {
+  const s = read("index.html");
+  assert.ok(!s.includes("بـ300") && !OFFER.includes("بـ300"), "missing space after بـ");
+  assert.strictEqual(s.split("تمارة بـ 300 جنيه").length - 1, 2);
+});
+
+test("pricing page says 7-day grace and no auto-renewal", function () {
+  const s = read("index.html");
+  const i = s.indexOf('id="view-pricing"');
+  const sec = s.slice(i, s.indexOf("</section>", i));
+  assert.ok(sec.includes("فترة السماح 7 أيام، وبدون تجديد تلقائي."), "renewal note missing");
+  ["app.js", "index.html", "tamara-engine.js"].forEach(function (f) {
+    assert.ok(!/تجديد تلقائي كل|بيتجدد لوحده|يتجدد تلقائي/.test(read(f)), f + " mentions auto-renewal");
   });
 });
