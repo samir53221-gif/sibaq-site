@@ -178,3 +178,12 @@ test("pricing page says 7-day grace and no auto-renewal", function () {
     assert.ok(!/تجديد تلقائي كل|بيتجدد لوحده|يتجدد تلقائي/.test(read(f)), f + " mentions auto-renewal");
   });
 });
+
+test("home CTA: web button says «كلّم تمارة على الويب» and links app.sibaq.ai; Telegram button unchanged (Ahmed 22 Dec 2:49 AM CST)", function () {
+  const s = read("index.html");
+  assert.ok(!s.includes("افتح تمارة على الويب"), "old web button text");
+  const web = s.match(/<a[^>]*>كلّم تمارة على الويب<\/a>/);
+  assert.ok(web && web[0].includes('href="https://app.sibaq.ai"'), "web button");
+  const tg = s.match(/<a[^>]*>كلّم تمارة على تليجرام<\/a>/);
+  assert.ok(tg && tg[0].includes('href="https://t.me/AhmedTamara_bot"'), "telegram button");
+});
