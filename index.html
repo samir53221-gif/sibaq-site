@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=3">
+  <link rel="stylesheet" href="./styles.css?v=4">
 </head>
 <body>
   <!-- Top Transparent Demo/Shop Banner -->
@@ -72,7 +72,7 @@
 
         <!-- Tamara CTA (replaces the demo «اسأل تمارة» box) -->
         <div class="card tamara-cta" id="tamaraCta" style="border:2px solid var(--emerald); background:#F2FAF6;">
-          <p class="offer-line" style="margin:0 0 12px; font-size:15px; font-weight:600;">أدوات حساب الأرباح والمحاكاة مجانية بالكامل لأصحاب المحلات — واشترك في مساعدتك الذكية «تمارة» بـ 225 جنيه كل 28 يوم (شامل الضريبة 14%) لأول 100 مشترك مؤسس، بدلاً من 275 جنيه.</p>
+          <p class="offer-line" style="margin:0 0 12px; font-size:15px; font-weight:600;">أدوات حساب الأرباح والمحاكاة مجانية بالكامل لأصحاب المحلات — تمارة بـ300 جنيه كل 28 يوم لأول 100 مشترك (سعر المؤسسين)، وبعدهم 350 جنيه — الأسعار غير شاملة ضريبة القيمة المضافة (14%) ورسوم الدفع، ويشمل الاشتراك رصيد استخدام ذكي بقيمة 75 جنيه كل 28 يوم مع إمكانية شحن باقات إضافية في أي وقت.</p>
           <div class="cta-buttons" style="display:flex; gap:8px; flex-wrap:wrap;">
             <a class="btn-primary" style="flex:1 1 200px; text-align:center; text-decoration:none; display:inline-flex; align-items:center; justify-content:center;" href="https://app.sibaq.ai" target="_blank" rel="noopener noreferrer">افتح تمارة على الويب</a>
             <a class="btn-secondary" style="flex:1 1 200px; text-align:center; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; min-height:42px;" href="https://t.me/AhmedTamara_bot" target="_blank" rel="noopener noreferrer">كلّم تمارة على تليجرام</a>
@@ -234,8 +234,18 @@
         <div class="card" style="border: 2px solid var(--emerald); background: #F2FAF6; margin-bottom: 14px;">
           <h3 style="font-size:17px;">باقة تمارة الكاملة</h3>
           <p style="margin:4px 0 0; font-size:13px; color:var(--ink-muted);">المساعدين الستة والأطر الستة ومحاكاة القرار</p>
-          <p class="offer-line" style="margin:10px 0 0; font-size:15px; font-weight:600;">أدوات حساب الأرباح والمحاكاة مجانية بالكامل لأصحاب المحلات — واشترك في مساعدتك الذكية «تمارة» بـ 225 جنيه كل 28 يوم (شامل الضريبة 14%) لأول 100 مشترك مؤسس، بدلاً من 275 جنيه.</p>
+          <p class="offer-line" style="margin:10px 0 0; font-size:15px; font-weight:600;">أدوات حساب الأرباح والمحاكاة مجانية بالكامل لأصحاب المحلات — تمارة بـ300 جنيه كل 28 يوم لأول 100 مشترك (سعر المؤسسين)، وبعدهم 350 جنيه — الأسعار غير شاملة ضريبة القيمة المضافة (14%) ورسوم الدفع، ويشمل الاشتراك رصيد استخدام ذكي بقيمة 75 جنيه كل 28 يوم مع إمكانية شحن باقات إضافية في أي وقت.</p>
           <a class="btn-primary" style="display:flex; align-items:center; justify-content:center; width:100%; margin-top:10px; text-decoration:none;" id="subscribeBtn" href="https://app.sibaq.ai" target="_blank" rel="noopener noreferrer">اشترك الآن</a>
+        </div>
+
+        <div class="card" id="topupPacks" style="margin-bottom:14px;">
+          <h3 style="font-size:17px;">باقات الشحن الإضافية</h3>
+          <p class="topup-note" style="margin:4px 0 10px; font-size:13px; color:var(--ink-muted);">لما يخلص رصيد الاستخدام الذكي، تقدر تشحن باقة إضافية في أي وقت.</p>
+          <ul class="topup-list" style="list-style:none; margin:0; padding:0; display:grid; gap:8px;">
+            <li class="topup-item" style="border:1px solid var(--border); border-radius:12px; padding:10px 12px; font-size:14px;"><strong>باقة 100 جنيه</strong> — بتديك 50 جنيه رصيد استخدام ذكي إضافي. <span class="vat-note">غير شامل ضريبة القيمة المضافة (14%) ورسوم الدفع</span></li>
+            <li class="topup-item" style="border:1px solid var(--border); border-radius:12px; padding:10px 12px; font-size:14px;"><strong>باقة 200 جنيه</strong> — بتديك 100 جنيه رصيد استخدام ذكي إضافي. <span class="vat-note">غير شامل ضريبة القيمة المضافة (14%) ورسوم الدفع</span></li>
+            <li class="topup-item" style="border:1px solid var(--border); border-radius:12px; padding:10px 12px; font-size:14px;"><strong>باقة 500 جنيه</strong> — بتديك 275 جنيه رصيد استخدام ذكي إضافي. <span class="vat-note">غير شامل ضريبة القيمة المضافة (14%) ورسوم الدفع</span></li>
+          </ul>
         </div>
 
       </section>
@@ -308,7 +318,7 @@
     </p>
   </footer>
 
-  <script src="./tamara-engine.js?v=3"></script>
-  <script src="./app.js?v=3"></script>
+  <script src="./tamara-engine.js?v=4"></script>
+  <script src="./app.js?v=4"></script>
 </body>
 </html>

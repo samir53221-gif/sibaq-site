@@ -27,7 +27,7 @@ FILES.forEach(function (f) {
   });
 });
 
-const OFFER = "أدوات حساب الأرباح والمحاكاة مجانية بالكامل لأصحاب المحلات — واشترك في مساعدتك الذكية «تمارة» بـ 225 جنيه كل 28 يوم (شامل الضريبة 14%) لأول 100 مشترك مؤسس، بدلاً من 275 جنيه.";
+const OFFER = "أدوات حساب الأرباح والمحاكاة مجانية بالكامل لأصحاب المحلات — تمارة بـ300 جنيه كل 28 يوم لأول 100 مشترك (سعر المؤسسين)، وبعدهم 350 جنيه — الأسعار غير شاملة ضريبة القيمة المضافة (14%) ورسوم الدفع، ويشمل الاشتراك رصيد استخدام ذكي بقيمة 75 جنيه كل 28 يوم مع إمكانية شحن باقات إضافية في أي وقت.";
 
 test("index.html shows the one approved offer line", function () {
   assert.ok(read("index.html").includes(OFFER));
@@ -80,6 +80,19 @@ test("simulator and frameworks say data stays on the device", function () {
   });
 });
 
+test("no old subscription price (225 / 275) is left", function () {
+  ["index.html", "app.js", "tamara-engine.js", "manifest.webmanifest"].forEach(function (f) {
+    const s = read(f);
+    assert.ok(!/225\s*جنيه/.test(s) && !s.includes("بـ225"), f + " has 225");
+    // 275 is allowed only as the simulator sample new price and as the 500-pack credit
+    const allowed = ['id="simNewPrice" type="text" inputmode="decimal" value="275"', "275 جنيه رصيد", "newPrice: 275"];
+    let rest = s;
+    allowed.forEach(function (a) { rest = rest.split(a).join(""); });
+    assert.ok(!rest.includes("275"), f + " has 275 outside the simulator sample / top-up credit");
+  });
+  ["300", "350"].forEach(function (n) { assert.ok(OFFER.includes(n), "offer missing " + n); });
+});
+
 test("Tamara is spelled with teh marbuta everywhere", function () {
   ["index.html", "app.js", "tamara-engine.js"].forEach(function (f) {
     const s = read(f);
@@ -88,10 +101,10 @@ test("Tamara is spelled with teh marbuta everywhere", function () {
   });
 });
 
-test("index.html cache-busts app files with ?v=3", function () {
+test("index.html cache-busts app files with ?v=4", function () {
   const s = read("index.html");
   ["app.js", "tamara-engine.js", "styles.css"].forEach(function (f) {
-    assert.ok(s.includes(f + "?v=3"), f + " missing ?v=3");
+    assert.ok(s.includes(f + "?v=4"), f + " missing ?v=4");
   });
 });
 
@@ -101,4 +114,51 @@ test("mobile bottom nav has a WhatsApp button", function () {
   assert.ok(start !== -1, "bottom-nav not found");
   const end = s.indexOf("</nav>", start);
   assert.ok(s.slice(start, end).includes('data-view="whatsapp"'));
+});
+
+const VAT_NOTE = "غير شامل ضريبة القيمة المضافة (14%) ورسوم الدفع";
+
+test("approved price line (Ahmed 22 Dec 2:33 AM CST) appears in both offer places", function () {
+  const s = read("index.html");
+  const approved = "تمارة بـ300 جنيه كل 28 يوم لأول 100 مشترك (سعر المؤسسين)، وبعدهم 350 جنيه — الأسعار غير شاملة ضريبة القيمة المضافة (14%) ورسوم الدفع، ويشمل الاشتراك رصيد استخدام ذكي بقيمة 75 جنيه كل 28 يوم مع إمكانية شحن باقات إضافية في أي وقت.";
+  assert.ok(s.includes(approved));
+  assert.strictEqual(s.split('class="offer-line"').length - 1, 2);
+  assert.strictEqual(s.split(OFFER).length - 1, 2);
+});
+
+test("no text says the price includes tax", function () {
+  ["index.html", "app.js", "tamara-engine.js", "manifest.webmanifest"].forEach(function (f) {
+    const s = read(f);
+    ["شامل الضريبة", "شاملة الضريبة", "بدلاً من 275"].forEach(function (w) {
+      assert.ok(!s.includes(w), f + " contains " + w);
+    });
+    // "شامل ضريبة" is allowed only as "غير شامل/شاملة ضريبة"
+    const re = /(?<!غير )شامل[ة]? ضريبة/g;
+    assert.ok(!re.test(s), f + " says the price includes tax");
+  });
+});
+
+test("the not-including-tax note sits next to every price", function () {
+  const s = read("index.html");
+  // offer lines (home CTA + pricing page) carry the approved line, which contains the note
+  const offers = s.match(/<p class="offer-line"[^>]*>[\s\S]*?<\/p>/g) || [];
+  assert.strictEqual(offers.length, 2);
+  offers.forEach(function (o) { assert.ok(o.includes("غير شاملة ضريبة القيمة المضافة (14%) ورسوم الدفع"), "offer line without note"); });
+  // every top-up carries the note in the same item
+  const items = s.match(/<li class="topup-item"[\s\S]*?<\/li>/g) || [];
+  assert.strictEqual(items.length, 3);
+  items.forEach(function (it) { assert.ok(it.includes(VAT_NOTE), "top-up without note: " + it); });
+  [["100", "50"], ["200", "100"], ["500", "275"]].forEach(function (pair, i) {
+    assert.ok(items[i].includes("باقة " + pair[0] + " جنيه"), "top-up " + pair[0]);
+    assert.ok(items[i].includes(pair[1] + " جنيه رصيد"), "credit " + pair[1]);
+  });
+  // any other visible text block that shows a subscription/top-up price must carry the note too
+  const visible = s.replace(/<!--[\s\S]*?-->/g, "").replace(/<(script|style)[\s\S]*?<\/\1>/g, "");
+  const blocks = visible.match(/<(p|li)\b[^>]*>(?:(?!<\/\1>)[\s\S])*<\/\1>/g) || [];
+  blocks.forEach(function (b) {
+    const txt = b.replace(/<[^>]*>/g, "");
+    if (/(225|275|300|350|100|200|500)\s*جنيه/.test(txt) && /اشتراك|مشترك|باقة|شحن/.test(txt)) {
+      assert.ok(/غير شامل[ة]? ضريبة القيمة المضافة \(14%\) ورسوم الدفع/.test(txt), "price without note: " + txt);
+    }
+  });
 });
