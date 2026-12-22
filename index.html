@@ -16,7 +16,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./styles.css?v=4">
+  <link rel="stylesheet" href="./styles.css?v=5">
 </head>
 <body>
   <!-- Top Transparent Demo/Shop Banner -->
@@ -67,12 +67,11 @@
 
       <!-- VIEW 1: HOME -->
       <section class="view active" id="view-home">
-        <h1 class="page-title">فكّر معايا قبل ما تقرر</h1>
-        <p class="page-subtitle">اسأل تمارة عن سعر أو عرض أو خطة، وهي تختار المساعد المناسب وتحسبهالك بأرقام محلك وتقولك واثقة قد إيه.</p>
+        <h1 class="page-title">أدوات مجانية لأصحاب المحلات</h1>
+        <p class="page-subtitle">احسب أرباحك وجرّب قراراتك قبل ما تنفّذها، مجانًا وبياناتك على جهازك فقط.</p>
 
         <!-- Tamara CTA (replaces the demo «اسأل تمارة» box) -->
         <div class="card tamara-cta" id="tamaraCta" style="border:2px solid var(--emerald); background:#F2FAF6;">
-          <p class="offer-line" style="margin:0 0 12px; font-size:15px; font-weight:600;">أدوات حساب الأرباح والمحاكاة مجانية بالكامل لأصحاب المحلات — تمارة بـ 300 جنيه كل 28 يوم لأول 100 مشترك (سعر المؤسسين)، وبعدهم 350 جنيه — الأسعار غير شاملة ضريبة القيمة المضافة (14%) ورسوم الدفع، ويشمل الاشتراك رصيد استخدام ذكي بقيمة 75 جنيه كل 28 يوم مع إمكانية شحن باقات إضافية في أي وقت.</p>
           <div class="cta-buttons" style="display:flex; gap:8px; flex-wrap:wrap;">
             <a class="btn-primary" style="flex:1 1 200px; text-align:center; text-decoration:none; display:inline-flex; align-items:center; justify-content:center;" href="https://app.sibaq.ai" target="_blank" rel="noopener noreferrer">كلّم تمارة على الويب</a>
             <a class="btn-secondary" style="flex:1 1 200px; text-align:center; text-decoration:none; display:inline-flex; align-items:center; justify-content:center; min-height:42px;" href="https://t.me/AhmedTamara_bot" target="_blank" rel="noopener noreferrer">كلّم تمارة على تليجرام</a>
@@ -227,26 +226,21 @@
       <!-- VIEW 6: PRICING & SINGLE-SERVICE STORE -->
       <section class="view" id="view-pricing">
         <div class="pricing-hero">
-          <h2>الاشتراك في تمارة</h2>
-          <p>اشتراك واحد بكل اللي في الموقع.</p>
+          <h2>اشتراك تمارة</h2>
         </div>
 
-        <div class="card" style="border: 2px solid var(--emerald); background: #F2FAF6; margin-bottom: 14px;">
-          <h3 style="font-size:17px;">باقة تمارة الكاملة</h3>
-          <p style="margin:4px 0 0; font-size:13px; color:var(--ink-muted);">المساعدين الستة والأطر الستة ومحاكاة القرار</p>
-          <p class="offer-line" style="margin:10px 0 0; font-size:15px; font-weight:600;">أدوات حساب الأرباح والمحاكاة مجانية بالكامل لأصحاب المحلات — تمارة بـ 300 جنيه كل 28 يوم لأول 100 مشترك (سعر المؤسسين)، وبعدهم 350 جنيه — الأسعار غير شاملة ضريبة القيمة المضافة (14%) ورسوم الدفع، ويشمل الاشتراك رصيد استخدام ذكي بقيمة 75 جنيه كل 28 يوم مع إمكانية شحن باقات إضافية في أي وقت.</p>
+        <div class="card pricing-plan" style="border: 2px solid var(--emerald); background: #F2FAF6; margin-bottom: 14px;">
+          <p class="price-line price-founders" style="margin:0; font-size:16px; font-weight:700;">سعر المؤسسين (أول 100 مشترك): 300 جنيه كل 28 يوم</p>
+          <p class="price-line price-standard" style="margin:6px 0 0; font-size:16px; font-weight:700;">السعر القياسي: 350 جنيه كل 28 يوم</p>
+          <p class="price-credit" style="margin:10px 0 0; font-size:15px;">يشمل رصيد استخدام ذكي بقيمة 75 جنيه كل 28 يوم.</p>
+          <p class="vat-note" style="margin:6px 0 0; font-size:13px; color:var(--ink-muted);">الأسعار غير شاملة ضريبة القيمة المضافة (14%) ورسوم الدفع.</p>
+          <p class="renewal-note" style="margin:6px 0 0; font-size:13px; color:var(--ink-muted);">التجديد يدوي كل 28 يوم، مع فترة سماح 7 أيام.</p>
           <a class="btn-primary" style="display:flex; align-items:center; justify-content:center; width:100%; margin-top:10px; text-decoration:none;" id="subscribeBtn" href="https://app.sibaq.ai" target="_blank" rel="noopener noreferrer">اشترك الآن</a>
-          <p class="renewal-note" style="margin:10px 0 0; font-size:13px; color:var(--ink-muted);">فترة السماح 7 أيام، وبدون تجديد تلقائي.</p>
         </div>
 
         <div class="card" id="topupPacks" style="margin-bottom:14px;">
           <h3 style="font-size:17px;">باقات الشحن الإضافية</h3>
-          <p class="topup-note" style="margin:4px 0 10px; font-size:13px; color:var(--ink-muted);">لما يخلص رصيد الاستخدام الذكي، تقدر تشحن باقة إضافية في أي وقت.</p>
-          <ul class="topup-list" style="list-style:none; margin:0; padding:0; display:grid; gap:8px;">
-            <li class="topup-item" style="border:1px solid var(--border); border-radius:12px; padding:10px 12px; font-size:14px;"><strong>باقة 100 جنيه</strong> <span class="vat-note">غير شامل ضريبة القيمة المضافة (14%) ورسوم الدفع</span></li>
-            <li class="topup-item" style="border:1px solid var(--border); border-radius:12px; padding:10px 12px; font-size:14px;"><strong>باقة 200 جنيه</strong> <span class="vat-note">غير شامل ضريبة القيمة المضافة (14%) ورسوم الدفع</span></li>
-            <li class="topup-item" style="border:1px solid var(--border); border-radius:12px; padding:10px 12px; font-size:14px;"><strong>باقة 500 جنيه</strong> <span class="vat-note">غير شامل ضريبة القيمة المضافة (14%) ورسوم الدفع</span></li>
-          </ul>
+          <p class="topup-note" style="margin:4px 0 0; font-size:14px;">متاحة في أي وقت بعد استهلاك رصيد الاشتراك. 100 جنيه · 200 جنيه · 500 جنيه، غير شاملة الضريبة ورسوم الدفع.</p>
         </div>
 
       </section>
@@ -319,7 +313,7 @@
     </p>
   </footer>
 
-  <script src="./tamara-engine.js?v=4"></script>
-  <script src="./app.js?v=4"></script>
+  <script src="./tamara-engine.js?v=5"></script>
+  <script src="./app.js?v=5"></script>
 </body>
 </html>
